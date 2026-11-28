@@ -1,394 +1,429 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Juan Carlos Pérez - Fundador de Stack Labs</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            /* Modo Oscuro (Default) */
-            --bg: #061127;
-            --bg-card: #0b1a35;
-            --text: #e8ecf4;
-            --text-muted: #8b9bb4;
-            --accent-green: #00ff41;
-            --accent-blue: #00d4ff;
-            --border: #1a2f52;
-            --highlight-bg: rgba(0, 212, 255, 0.15); /* Sombra de lectura */
-        }
-
-        /* Modo Apple (Light) */
-        body.apple-mode {
-            --bg: #f5f5f7;
-            --bg-card: #ffffff;
-            --text: #1d1d1f;
-            --text-muted: #515154;
-            --accent-green: #0071e3; /* Azul Apple */
-            --accent-blue: #42a5f5;
-            --border: #d1d1d6;
-            --highlight-bg: rgba(0, 113, 227, 0.1);
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-            transition: background 0.4s, color 0.4s;
-            background-image: 
-                radial-gradient(circle at 15% 50%, rgba(0, 212, 255, 0.05), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(0, 255, 65, 0.05), transparent 25%);
-        }
-        body.apple-mode { background-image: none; }
-
-        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
-
-        /* NAVBAR SUPERIOR */
-        .top-nav {
-            padding: 15px 20px; display: flex; justify-content: flex-end; gap: 10px;
-            max-width: 900px; margin: 0 auto;
-        }
-        .btn-theme {
-            background: var(--bg-card); border: 1px solid var(--border); color: var(--text);
-            padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600;
-            display: flex; align-items: center; gap: 8px; font-size: 0.9rem;
-        }
-
-        /* HERO SECTION */
-        header { padding: 40px 20px 60px; text-align: center; border-bottom: 1px solid var(--border); }
-        .profile-photo {
-            width: 170px; height: 170px; border-radius: 50%; border: 3px solid var(--accent-green);
-            object-fit: cover; box-shadow: 0 0 30px rgba(0, 255, 65, 0.2); margin-bottom: 24px;
-        }
-        body.apple-mode .profile-photo { box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-color: var(--accent-green); }
-        
-        .slogan { font-size: 1.8rem; font-weight: 700; color: var(--text); margin-bottom: 15px; line-height: 1.2; }
-        .slogan span { color: var(--accent-green); }
-        .author-line { font-size: 1.1rem; color: var(--accent-blue); font-weight: 500; margin-bottom: 5px; }
-        .author-title { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-
-        /* CONTENEDOR PRINCIPAL */
-        .container { max-width: 850px; margin: 0 auto; padding: 40px 20px 80px; }
-
-        /* REPRODUCTOR GLOBAL */
-        .global-audio-wrapper { text-align: center; margin-bottom: 40px; }
-        .btn-audio-main {
-            background: rgba(0, 255, 65, 0.1); color: var(--accent-green); border: 1px solid var(--accent-green);
-            padding: 12px 24px; border-radius: 30px; font-size: 1rem; font-weight: 600;
-            cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s;
-        }
-        body.apple-mode .btn-audio-main { background: rgba(0, 113, 227, 0.1); }
-        .btn-audio-main:hover { background: var(--accent-green); color: var(--bg); }
-
-        /* PANEL DE CONTROLES */
-        .audio-controls-panel {
-            display: none; background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: 12px; padding: 15px 20px; margin: 20px auto 0; max-width: 600px;
-            align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
-        .audio-controls-panel.active { display: flex; }
-        .control-group { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.9rem; }
-        
-        .btn-ctrl {
-            background: var(--border); border: none; color: var(--text); width: 40px; height: 40px;
-            border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
-        }
-        .btn-ctrl.play-btn { background: var(--accent-green); color: var(--bg); width: 50px; height: 50px; font-size: 1.4rem; }
-
-        .speed-btn {
-            background: transparent; border: 1px solid var(--border); color: var(--text-muted);
-            padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: 600;
-        }
-        .speed-btn.active { background: var(--accent-blue); color: var(--bg); border-color: var(--accent-blue); }
-        .volume-slider { width: 80px; accent-color: var(--accent-green); cursor: pointer; }
-
-        /* SECCIONES DE TEXTO */
-        .content-section {
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
-            padding: 35px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            position: relative; transition: background 0.3s;
-        }
-        .content-section::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
-            background: linear-gradient(180deg, var(--accent-green), var(--accent-blue)); border-radius: 12px 0 0 12px;
-        }
-
-        .content-section h2 {
-            color: var(--text); font-size: 1.5rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
-        }
-        .content-section h2 span { color: var(--accent-blue); font-size: 1.2rem; }
-        
-        .content-section p {
-            margin-bottom: 18px; color: var(--text-muted); font-size: 1.05rem;
-            text-align: justify; /* JUSTIFICADO AQUÍ */
-            transition: background-color 0.3s, box-shadow 0.3s, border-radius 0.3s;
-            padding: 10px; margin-left: -10px; margin-right: -10px; /* Compensa el padding del resaltado */
-        }
-        .content-section p strong, .content-section p em { color: var(--text); }
-
-        /* RESALTADO DE LECTURA (KARAOKE) */
-        .reading-highlight {
-            background-color: var(--highlight-bg) !important;
-            box-shadow: inset 0 0 0 2px var(--accent-blue) !important;
-            border-radius: 6px;
-            color: var(--text) !important;
-        }
-
-        /* BOTÓN LEER SECCIÓN */
-        .btn-read-section {
-            background: transparent; border: 1px solid var(--border); color: var(--accent-blue);
-            padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 0.9rem; font-weight: 600;
-            display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; transition: 0.2s;
-        }
-        .btn-read-section:hover { background: rgba(0, 212, 255, 0.1); border-color: var(--accent-blue); }
-
-        /* BOTONES DE ACCIÓN FINAL */
-        .cta-group { display: flex; gap: 15px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 14px 28px; border-radius: 30px; font-size: 1rem; font-weight: 600;
-            text-decoration: none; transition: all 0.3s; cursor: pointer; border: none;
-        }
-        .btn-primary { background: linear-gradient(135deg, var(--accent-green), var(--accent-blue)); color: var(--bg); }
-        .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-        .btn-outline:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
-
-        @media (max-width: 600px) {
-            .content-section { padding: 25px; }
-            .audio-controls-panel { flex-direction: column; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADN Stack Labs — Juan Carlos Pérez Martínez, MetaStack Engineer</title>
+<meta name="description" content="La historia de Juan Carlos Pérez Martínez, fundador de Stack Labs. Software que resuelve. Ingeniería que trasciende.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== 3 MODOS: oscuro / branding Stack Labs / Apple ===== */
+  :root{
+    --radius:14px; --radius-pill:30px;
+    --font-head:'Space Grotesk',system-ui,sans-serif;
+    --font-body:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  /* 1) BRANDING ORIGINAL STACK LABS (por defecto) */
+  body[data-theme="brand"]{
+    --bg:#061127; --bg-card:#0b1a35; --bg-card-2:#0e2244;
+    --text:#e8ecf4; --text-muted:#8b9bb4;
+    --accent:#00ff41; --accent-2:#00d4ff; --accent-ink:#061127;
+    --border:#1a2f52; --highlight-bg:rgba(0,212,255,.15);
+    --glow:0 0 30px rgba(0,255,65,.20); --shadow:0 10px 30px rgba(0,0,0,.35);
+    --grad:linear-gradient(135deg,#00ff41,#00d4ff);
+    --hero-bg:radial-gradient(circle at 15% 50%,rgba(0,212,255,.08),transparent 25%),radial-gradient(circle at 85% 30%,rgba(0,255,65,.08),transparent 25%);
+  }
+  /* 2) OSCURO (neutro, sin neón) */
+  body[data-theme="dark"]{
+    --bg:#05070d; --bg-card:#0e131f; --bg-card-2:#131a29;
+    --text:#e6edf3; --text-muted:#9aa7b8;
+    --accent:#7c8cff; --accent-2:#5aa9ff; --accent-ink:#05070d;
+    --border:#232c3d; --highlight-bg:rgba(124,140,255,.16);
+    --glow:none; --shadow:0 10px 30px rgba(0,0,0,.45);
+    --grad:linear-gradient(135deg,#7c8cff,#5aa9ff);
+    --hero-bg:none;
+  }
+  /* 3) APPLE (claro, limpio, sin brillos) */
+  body[data-theme="apple"]{
+    --bg:#f5f5f7; --bg-card:#ffffff; --bg-card-2:#fbfbfd;
+    --text:#1d1d1f; --text-muted:#515154;
+    --accent:#0071e3; --accent-2:#42a5f5; --accent-ink:#ffffff;
+    --border:#d1d1d6; --highlight-bg:rgba(0,113,227,.10);
+    --glow:0 10px 30px rgba(0,0,0,.08); --shadow:0 10px 30px rgba(0,0,0,.08);
+    --grad:linear-gradient(135deg,#0071e3,#42a5f5);
+    --hero-bg:none;
+    --font-head:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',sans-serif;
+    --font-body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s;background-image:var(--hero-bg)}
+  h1,h2,h3{font-family:var(--font-head);letter-spacing:-.02em}
+  a{color:var(--accent-2)}
+  /* Selector de tema */
+  .top-nav{padding:16px 20px;display:flex;justify-content:center;max-width:900px;margin:0 auto}
+  .theme-switch{display:flex;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-pill);padding:4px;gap:4px;box-shadow:var(--shadow)}
+  .theme-switch button{background:transparent;border:0;color:var(--text-muted);padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:600;font-size:.88rem;font-family:var(--font-body);white-space:nowrap}
+  .theme-switch button.active{background:var(--grad);color:var(--accent-ink)}
+  .theme-switch button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+  /* Hero / branding */
+  header{padding:28px 20px 56px;text-align:center;border-bottom:1px solid var(--border)}
+  .brand-badge{display:inline-flex;align-items:center;gap:8px;background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:22px}
+  .brand-badge i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
+  .profile-photo{width:170px;height:170px;border-radius:50%;border:3px solid var(--accent);object-fit:cover;box-shadow:var(--glow);margin-bottom:24px;background:var(--bg-card)}
+  .slogan{font-size:1.9rem;font-weight:700;line-height:1.2;margin-bottom:14px}
+  .slogan span{color:var(--accent)}
+  body[data-theme="apple"] .slogan span{color:var(--accent)}
+  .author-line{font-size:1.1rem;color:var(--accent-2);font-weight:500}
+  .author-title{font-size:.92rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+  .hero-sub{max-width:620px;margin:18px auto 0;color:var(--text-muted);font-size:1rem}
+  .container{max-width:850px;margin:0 auto;padding:36px 20px 80px}
+  /* Reproductor */
+  .player{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:34px}
+  .player-title{font-family:var(--font-head);font-weight:700;font-size:1.05rem;margin-bottom:4px}
+  .player-status{color:var(--text-muted);font-size:.92rem;min-height:1.4em}
+  .progress{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+  .progress-bar{height:100%;width:0%;background:var(--grad);transition:width .3s}
+  .progress-label{font-size:.82rem;color:var(--text-muted);display:flex;justify-content:space-between}
+  .player-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .btn-ctrl{background:var(--border);border:0;color:var(--text);min-width:44px;height:44px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;padding:0 10px}
+  .btn-ctrl.play{background:var(--grad);color:var(--accent-ink);width:56px;height:56px;font-size:1.4rem}
+  .btn-ctrl.stop{border-radius:22px;font-size:.85rem;font-weight:600}
+  .speed-btn{background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:7px 11px;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:600}
+  .speed-btn.active{background:var(--accent-2);color:var(--accent-ink);border-color:var(--accent-2)}
+  .voice-select{background:var(--bg-card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px;max-width:220px;font-family:var(--font-body)}
+  .volume-slider{width:90px;accent-color:var(--accent);cursor:pointer}
+  .player-hint{font-size:.82rem;color:var(--text-muted);margin-top:12px}
+  /* Secciones */
+  .content-section{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px 35px;margin-bottom:28px;box-shadow:var(--shadow);position:relative;transition:border-color .3s}
+  .content-section::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--grad);border-radius:12px 0 0 12px}
+  .content-section.playing{border-color:var(--accent-2)}
+  .content-section h2{font-size:1.45rem;margin-bottom:18px;display:flex;gap:10px;align-items:center}
+  .content-section h2 span{color:var(--accent-2);font-size:1.15rem}
+  .content-section p{margin-bottom:18px;color:var(--text-muted);font-size:1.05rem;text-align:justify;padding:10px;margin-left:-10px;margin-right:-10px;border-radius:6px;transition:background-color .3s,box-shadow .3s}
+  .content-section p strong,.content-section p em{color:var(--text)}
+  .reading-highlight{background-color:var(--highlight-bg)!important;box-shadow:inset 0 0 0 2px var(--accent-2)!important;color:var(--text)!important}
+  .btn-read-section{background:transparent;border:1px solid var(--border);color:var(--accent-2);padding:8px 16px;border-radius:20px;cursor:pointer;font-size:.9rem;font-weight:600;display:inline-flex;gap:6px;margin-top:6px}
+  .btn-read-section:hover{border-color:var(--accent-2)}
+  .btn-read-section.active{background:var(--accent-2);color:var(--accent-ink);border-color:var(--accent-2)}
+  .cta-group{display:flex;gap:15px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:30px;font-size:1rem;font-weight:600;text-decoration:none;cursor:pointer;border:0}
+  .btn-primary{background:var(--grad);color:var(--accent-ink)}
+  .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+  .btn-outline:hover{border-color:var(--accent-2);color:var(--accent-2)}
+  footer{text-align:center;color:var(--text-muted);font-size:.85rem;padding:0 20px 40px}
+  @media (max-width:600px){
+    .content-section{padding:24px 22px}
+    .slogan{font-size:1.6rem}
+    .theme-switch button{padding:8px 10px;font-size:.8rem}
+    .voice-select{max-width:100%;width:100%}
+  }
+</style>
 </head>
-<body>
+<body data-theme="brand">
 
-    <!-- NAVBAR (MODO APPLE) -->
-    <div class="top-nav">
-        <button class="btn-theme" onclick="toggleTheme()" id="theme-btn">
-            🍎 Modo Apple
-        </button>
+<div class="top-nav" role="group" aria-label="Modo de color">
+  <div class="theme-switch">
+    <button type="button" data-theme-btn="dark" onclick="setTheme('dark')">🌙 Oscuro</button>
+    <button type="button" data-theme-btn="brand" class="active" onclick="setTheme('brand')">⚡ Stack Labs</button>
+    <button type="button" data-theme-btn="apple" onclick="setTheme('apple')">🍎 Apple</button>
+  </div>
+</div>
+
+<header>
+  <div class="brand-badge"><i></i> Stack Labs · ADN</div>
+  <img class="profile-photo" src="https://raw.githubusercontent.com/celides/stack_labs-/main/ingjuanstacklabs.jpg" alt="Juan Carlos Pérez Martínez" onerror="this.src='https://ui-avatars.com/api/?name=JC+Perez&background=061127&color=00ff41&size=170'">
+  <div class="slogan">Software que resuelve.<br><span>Ingeniería que trasciende.</span></div>
+  <div class="author-line">Juan Carlos Pérez Martínez</div>
+  <div class="author-title">MetaStack Engineer, Fundador de Stack Labs</div>
+  <p class="hero-sub">La historia detrás de Stack Labs: del call center de una aerolínea a construir software a medida para abogados, contadores e industrias.</p>
+</header>
+
+<div class="container">
+
+  <!-- REPRODUCTOR CORREGIDO -->
+  <div class="player" id="player">
+    <div class="player-title">🎧 Escuchar la historia</div>
+    <div class="player-status" id="audio-status" role="status">Listo. Elige una voz y pulsa reproducir.</div>
+    <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="progress-label"><span id="progress-text">0 / 0 fragmentos</span><span id="section-text">—</span></div>
+
+    <div class="player-row">
+      <button class="btn-ctrl play" id="play-btn" onclick="togglePlayPause()" aria-label="Reproducir o pausar">▶</button>
+      <button class="btn-ctrl stop" onclick="stopAudio()">■ Detener</button>
+      <span style="color:var(--text-muted);font-size:.9rem">Velocidad:</span>
+      <button class="speed-btn" data-rate="0.8" onclick="changeSpeed(0.8)">0.8x</button>
+      <button class="speed-btn active" data-rate="1" onclick="changeSpeed(1)">1x</button>
+      <button class="speed-btn" data-rate="1.25" onclick="changeSpeed(1.25)">1.25x</button>
+      <button class="speed-btn" data-rate="1.5" onclick="changeSpeed(1.5)">1.5x</button>
     </div>
 
-    <!-- HEADER / HERO -->
-    <header>
-        <img class="profile-photo" 
-             src="https://raw.githubusercontent.com/celides/stack_labs-/main/ingjuanstacklabs.jpg" 
-             alt="Juan Carlos Pérez Martínez"
-             onerror="this.src='https://ui-avatars.com/api/?name=JC+Perez&background=00ff41&color=061127&size=170'">
-        
-        <div class="slogan">
-            Software que resuelve.<br>
-            <span>Ingeniería que trasciende.</span>
-        </div>
-        
-        <div class="author-line">Juan Carlos Pérez Martínez</div>
-        <div class="author-title">MetaStack Engineer, Fundador de Stack Labs</div>
-    </header>
-
-    <div class="container">
-        
-        <!-- REPRODUCTOR GLOBAL -->
-        <div class="global-audio-wrapper">
-            <button class="btn-audio-main" onclick="toggleGlobalAudio()">
-                🔊 Escuchar historia completa
-            </button>
-            
-            <!-- Panel de controles (compartido) -->
-            <div class="audio-controls-panel" id="audio-panel">
-                <div class="control-group">
-                    <button class="btn-ctrl" onclick="changeSpeed(0.8)">🐢</button>
-                    <button class="btn-ctrl play-btn" id="play-btn" onclick="togglePlay()">▶</button>
-                    <button class="btn-ctrl" onclick="changeSpeed(1.5)">🐇</button>
-                </div>
-                <div class="control-group">
-                    <span>Velocidad:</span>
-                    <button class="speed-btn active" id="speed-1" onclick="changeSpeed(1)">1x</button>
-                </div>
-                <div class="control-group">
-                    <span>🔊</span>
-                    <input type="range" class="volume-slider" id="volume-control" min="0" max="1" step="0.1" value="1" oninput="changeVolume(this.value)">
-                </div>
-            </div>
-        </div>
-
-        <!-- CONTENIDO DE LA HISTORIA -->
-        <div id="story-container">
-            <!-- CAPÍTULO 1 -->
-            <section class="content-section" id="section-1">
-                <h2><span>01.</span> El Primer Creyente (El Abogado)</h2>
-                <p>Todo comenzó en las trincheras de un call center de una aerolínea nacional. Mi día a día era una espiral de tareas repetitivas: recolectar datos, hacer cálculos, redactar los mismos comentarios. En lugar de quejarme, me pregunté: <em>"¿Cómo puedo automatizar esto?"</em>.</p>
-                
-                <p>Desarrollé mi primera herramienta y el impacto fue inmediato. Pero el momento que lo cambió todo fue cuando un compañero mío, que era abogado a medio tiempo, lo vio en acción. Quedó tan fascinado que me dijo: <strong>"Necesito esto para mi despacho"</strong>. Le dije que sí, y así nació el primer software de Stack Labs enfocado en el sector legal.</p>
-                
-                <button class="btn-read-section" onclick="readSection('section-1')">🔊 Leer esta sección</button>
-            </section>
-
-            <!-- CAPÍTULO 2 -->
-            <section class="content-section" id="section-2">
-                <h2><span>02.</span> La Lección del Contador</h2>
-                <p>El éxito con el abogado me motivó a ir por más. Un amigo contador que también trabajaba en el call center, había creado una tabla de Excel para automatizar los cálculos complejos de las tarifas aéreas: dividir montos, sacar porcentajes, repartir entre pasajeros. Cuando la vi, mi mente de ingeniero se encendió. Me dije: <em>"Yo puedo hacerlo mejor"</em>.</p>
-                
-                <p>Y vaya que lo hice. Mientras él hacía múltiples clics en su Excel, mi sistema solo necesitaba el número de reserva. Automáticamente calculaba todo con los porcentajes exactos y un botón para copiar los resultados. Le agregué atajos de teclado y tutoriales paso a paso. Era el sueño de cualquier agente.</p>
-                
-                <button class="btn-read-section" onclick="readSection('section-2')">🔊 Leer esta sección</button>
-            </section>
-
-            <!-- CAPÍTULO 3 -->
-            <section class="content-section" id="section-3">
-                <h2><span>03.</span> El Miedo de los Jefes y la Rebelión</h2>
-                <p>Como en toda historia de innovación, llegó la burocracia. Los jefes de la aerolínea se asustaron; no entendían cómo algo tan rápido y eficiente estaba fuera de su control y me pidieron dejar de usarlo.</p>
-                
-                <p>¿Rendirme? Jamás. Si no podía usarlo para trabajar, lo usaría para jugar. Me encerré a programar y le agregué cuatro videojuegos. Y luego, miré la plataforma oficial de la empresa: solo tenía dos temas, azul y rosa. Me pareció deprimente. Así que diseñé <strong>20 skins</strong>: coches, barcos, deportes. La convertí en una experiencia divertida.</p>
-                
-                <button class="btn-read-section" onclick="readSection('section-3')">🔊 Leer esta sección</button>
-            </section>
-
-            <!-- EL ADN -->
-            <section class="content-section" id="section-4">
-                <h2><span>04.</span> El Nacimiento de Stack Labs</h2>
-                <p>Esa experiencia me marcó para siempre. Aprendí que la tecnología no tiene que ser gris, aburrida ni dar miedo. Tiene que ser rápida, precisa y, sobre todo, <strong>tiene que dar gusto usarla</strong>. </p>
-                <p>Hoy, como Fundador y MetaStack Engineer de Stack Labs, lidero una red de más de 150 ingenieros (formados en programas como Funval). Construimos software para abogados, contadores e industrias: desde Cronos y Bunker Legal, hasta DCC Toolbox. No hacemos software corporativo tradicional; construimos herramientas que resuelven dolores reales y que te devuelven el tiempo.</p>
-                
-                <button class="btn-read-section" onclick="readSection('section-4')">🔊 Leer esta sección</button>
-            </section>
-        </div>
-
-        <!-- BOTONES DE ACCIÓN -->
-        <div class="cta-group">
-            <a href="https://stacklabs-three.vercel.app/" class="btn btn-primary" target="_blank">🚀 Conoce el ecosistema</a>
-            <a href="https://wa.me/524464044521" class="btn btn-outline" target="_blank">💬 WhatsApp</a>
-        </div>
-
+    <div class="player-row">
+      <label for="voice-select" style="color:var(--text-muted);font-size:.9rem">Voz:</label>
+      <select class="voice-select" id="voice-select" onchange="changeVoice(this.value)"></select>
+      <span style="color:var(--text-muted);font-size:.9rem">🔊</span>
+      <input type="range" class="volume-slider" id="volume-control" min="0" max="1" step="0.1" value="1" oninput="changeVolume(this.value)" aria-label="Volumen">
     </div>
+    <p class="player-hint">Si el audio se corta en tu teléfono, es un fallo conocido de Chrome/Android con textos largos. Esta versión lo lee por fragmentos cortos, así no se detiene a la mitad. Pausar y reanudar vuelve al fragmento actual, no al inicio.</p>
+  </div>
 
-    <script>
-        // ── 1. LÓGICA DEL TEMA (MODO APPLE) ──
-        function toggleTheme() {
-            document.body.classList.toggle('apple-mode');
-            const btn = document.getElementById('theme-btn');
-            if (document.body.classList.contains('apple-mode')) {
-                btn.innerHTML = '🌙 Modo Oscuro';
-            } else {
-                btn.innerHTML = '🍎 Modo Apple';
-            }
-        }
+  <div id="story-container">
+    <section class="content-section" id="section-1">
+      <h2><span>01.</span> El Primer Creyente (El Abogado)</h2>
+      <p>Todo comenzó en las trincheras de un call center de una aerolínea nacional. Mi día a día era una espiral de tareas repetitivas: recolectar datos, hacer cálculos, redactar los mismos comentarios. En lugar de quejarme, me pregunté: <em>"¿Cómo puedo automatizar esto?"</em>.</p>
+      <p>Desarrollé mi primera herramienta y el impacto fue inmediato. Pero el momento que lo cambió todo fue cuando un compañero mío, que era abogado a medio tiempo, lo vio en acción. Quedó tan fascinado que me dijo: <strong>"Necesito esto para mi despacho"</strong>. Le dije que sí, y así nació el primer software de Stack Labs enfocado en el sector legal.</p>
+      <button class="btn-read-section" data-section="section-1" onclick="readSection('section-1')">🔊 Leer esta sección</button>
+    </section>
 
-        // ── 2. LÓGICA DEL REPRODUCTOR DE VOZ Y KARAOKE ──
-        let synth = window.speechSynthesis;
-        let utterance = null;
-        let currentRate = 1;
-        let currentVolume = 1;
-        let currentTextToRead = "";
-        let isReadingSection = false;
-        let highlightedElements = [];
+    <section class="content-section" id="section-2">
+      <h2><span>02.</span> La Lección del Contador</h2>
+      <p>El éxito con el abogado me motivó a ir por más. Un amigo contador que también trabajaba en el call center, había creado una tabla de Excel para automatizar los cálculos complejos de las tarifas aéreas: dividir montos, sacar porcentajes, repartir entre pasajeros. Cuando la vi, mi mente de ingeniero se encendió. Me dije: <em>"Yo puedo hacerlo mejor"</em>.</p>
+      <p>Y vaya que lo hice. Mientras él hacía múltiples clics en su Excel, mi sistema solo necesitaba el número de reserva. Automáticamente calculaba todo con los porcentajes exactos y un botón para copiar los resultados. Le agregué atajos de teclado y tutoriales paso a paso. Era el sueño de cualquier agente.</p>
+      <button class="btn-read-section" data-section="section-2" onclick="readSection('section-2')">🔊 Leer esta sección</button>
+    </section>
 
-        function toggleGlobalAudio() {
-            const panel = document.getElementById('audio-panel');
-            panel.classList.toggle('active');
-            
-            if (synth.speaking) {
-                stopAudio();
-            } else {
-                isReadingSection = false;
-                const storyText = document.getElementById('story-container').innerText;
-                startReading(storyText, document.getElementById('story-container').querySelectorAll('p'));
-            }
-        }
+    <section class="content-section" id="section-3">
+      <h2><span>03.</span> El Miedo de los Jefes y la Rebelión</h2>
+      <p>Como en toda historia de innovación, llegó la burocracia. Los jefes de la aerolínea se asustaron; no entendían cómo algo tan rápido y eficiente estaba fuera de su control y me pidieron dejar de usarlo.</p>
+      <p>¿Rendirme? Jamás. Si no podía usarlo para trabajar, lo usaría para jugar. Me encerré a programar y le agregué cuatro videojuegos. Y luego, miré la plataforma oficial de la empresa: solo tenía dos temas, azul y rosa. Me pareció deprimente. Así que diseñé <strong>20 skins</strong>: coches, barcos, deportes. La convertí en una experiencia divertida.</p>
+      <button class="btn-read-section" data-section="section-3" onclick="readSection('section-3')">🔊 Leer esta sección</button>
+    </section>
 
-        function readSection(sectionId) {
-            const panel = document.getElementById('audio-panel');
-            if (!panel.classList.contains('active')) panel.classList.add('active');
-            
-            stopAudio(); // Detener cualquier lectura anterior
-            isReadingSection = true;
-            
-            const section = document.getElementById(sectionId);
-            const text = section.innerText.replace('🔊 Leer esta sección', ''); // Quitar el texto del botón
-            const paragraphs = section.querySelectorAll('p');
-            
-            startReading(text, paragraphs);
-        }
+    <section class="content-section" id="section-4">
+      <h2><span>04.</span> El Nacimiento de Stack Labs</h2>
+      <p>Esa experiencia me marcó para siempre. Aprendí que la tecnología no tiene que ser gris, aburrida ni dar miedo. Tiene que ser rápida, precisa y, sobre todo, <strong>tiene que dar gusto usarla</strong>.</p>
+      <p>Hoy, como Fundador y MetaStack Engineer de Stack Labs, lidero una red de más de 150 ingenieros (formados en programas como Funval). Construimos software para abogados, contadores e industrias: desde Cronos y Bunker Legal, hasta DCC Toolbox. No hacemos software corporativo tradicional; construimos herramientas que resuelven dolores reales y que te devuelven el tiempo.</p>
+      <button class="btn-read-section" data-section="section-4" onclick="readSection('section-4')">🔊 Leer esta sección</button>
+    </section>
+  </div>
 
-        function startReading(text, paragraphsToHighlight) {
-            highlightedElements = Array.from(paragraphsToHighlight);
-            
-            utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'es-MX';
-            utterance.rate = currentRate;
-            utterance.volume = currentVolume;
-            
-            const voices = synth.getVoices();
-            const esVoice = voices.find(v => v.lang.startsWith('es'));
-            if (esVoice) utterance.voice = esVoice;
+  <div class="cta-group">
+    <a href="https://stacklabs-three.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener">🚀 Conoce el ecosistema</a>
+    <a href="https://wa.me/524464044521" class="btn btn-outline" target="_blank" rel="noopener">💬 WhatsApp 446 404 45 21</a>
+  </div>
+</div>
 
-            // EFECTO KARAOKE (Resaltado por párrafo)
-            // Nota técnica: SpeechSynthesis no permite resaltar palabra por palabra fácilmente en todos los navegadores,
-            // así que resaltamos el párrafo completo mientras se lee.
-            utterance.onboundary = (event) => {
-                if (event.name === 'sentence' || event.name === 'word') {
-                    // Buscar qué párrafo corresponde a la posición actual
-                    let charCount = 0;
-                    highlightedElements.forEach(p => {
-                        p.classList.remove('reading-highlight');
-                        const pText = p.innerText;
-                        if (event.charIndex >= charCount && event.charIndex < charCount + pText.length) {
-                            p.classList.add('reading-highlight');
-                            // Opcional: Hacer scroll automático al párrafo
-                            p.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        }
-                        charCount += pText.length + 1; // +1 por el salto de línea
-                    });
-                }
-            };
+<footer>Stack Labs · Juan Carlos Pérez Martínez — MetaStack Engineer · celides10@gmail.com</footer>
 
-            utterance.onend = () => {
-                document.getElementById('play-btn').innerHTML = '▶';
-                highlightedElements.forEach(p => p.classList.remove('reading-highlight'));
-            };
+<script>
+/* ===== 1. TRES MODOS, CON MEMORIA ===== */
+function setTheme(mode){
+  document.body.setAttribute('data-theme', mode);
+  try{ localStorage.setItem('adn-theme', mode); }catch(e){}
+  document.querySelectorAll('[data-theme-btn]').forEach(b=>b.classList.toggle('active', b.getAttribute('data-theme-btn')===mode));
+}
+(function initTheme(){
+  var saved=null; try{ saved=localStorage.getItem('adn-theme'); }catch(e){}
+  if(saved==='dark'||saved==='brand'||saved==='apple') setTheme(saved); else setTheme('brand');
+})();
 
-            synth.speak(utterance);
-            document.getElementById('play-btn').innerHTML = '⏸';
-        }
+/* ===== 2. AUDIO POR FRAGMENTOS — ESTO ES LO QUE ARREGLA EL FALLO =====
+   Fallos del código anterior:
+   - Un solo utterance con toda la historia (~1.500 palabras). Chrome/Android
+     corta la voz a los pocos segundos con textos largos.
+   - getVoices() se llamaba antes de que las voces cargaran -> voz vacía.
+   - Cambiar velocidad/volumen a mitad de lectura no hacía nada (solo aplica
+     al crear el utterance).
+   - onboundary con charIndex es poco fiable en Android y el scroll en cada
+     evento hacía saltar la página. El conteo de caracteres tampoco cuadraba
+     porque innerText incluía títulos y botones.
+   - pause()/resume() en Android muchas veces no reanuda.
+   Solución: dividir en fragmentos de ~160 caracteres, encadenarlos uno a uno,
+   resaltar por párrafo (no por palabra), y pausar cancelando y reanudando
+   desde el fragmento actual. */
+var synth = window.speechSynthesis;
+var supported = !!synth;
+var queue = [];            // [{text, para, sectionId, sectionTitle}]
+var currentIndex = 0;
+var state = 'idle';        // idle | playing | paused
+var currentRate = 1, currentVolume = 1, selectedVoiceURI = '';
+var errorCount = 0, resumeTimer = null;
 
-        function stopAudio() {
-            synth.cancel();
-            document.getElementById('play-btn').innerHTML = '▶';
-            highlightedElements.forEach(p => p.classList.remove('reading-highlight'));
-        }
+var statusEl = document.getElementById('audio-status');
+var playBtn = document.getElementById('play-btn');
+var progressBar = document.getElementById('progress-bar');
+var progressText = document.getElementById('progress-text');
+var sectionText = document.getElementById('section-text');
 
-        function togglePlay() {
-            const playBtn = document.getElementById('play-btn');
-            if (synth.speaking && !synth.paused) {
-                synth.pause();
-                playBtn.innerHTML = '▶';
-            } else if (synth.paused) {
-                synth.resume();
-                playBtn.innerHTML = '⏸';
-            } else {
-                toggleGlobalAudio(); // Si no hay nada reproduciéndose, inicia el global
-            }
-        }
+function setStatus(t){ statusEl.textContent = t; }
+function setPlayIcon(){ playBtn.textContent = (state==='playing') ? '⏸' : '▶'; }
 
-        function changeSpeed(rate) {
-            currentRate = rate;
-            if (utterance) utterance.rate = rate;
-            
-            document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
-            if(rate === 1) document.getElementById('speed-1').classList.add('active');
-        }
+function splitChunks(text, maxLen){
+  maxLen = maxLen || 160;
+  var sentences = text.match(/[^.!?]+[.!?]+["”)]?\s*|[^.!?]+$/g) || [text];
+  var chunks = [];
+  sentences.forEach(function(s){
+    s = s.trim(); if(!s) return;
+    if(s.length <= maxLen){ chunks.push(s); return; }
+    // Frase larga: cortar por comas / conjunciones
+    var parts = s.split(/,\s+|\s+y\s+|\s+que\s+/);
+    var cur = '';
+    parts.forEach(function(p){
+      if((cur + ' ' + p).trim().length > maxLen && cur){ chunks.push(cur.trim()); cur = p; }
+      else cur = cur ? cur + ' ' + p : p;
+    });
+    if(cur.trim()) chunks.push(cur.trim());
+  });
+  return chunks;
+}
 
-        function changeVolume(val) {
-            currentVolume = parseFloat(val);
-            if (utterance) utterance.volume = currentVolume;
-        }
+function buildQueue(sectionId){
+  queue = []; currentIndex = 0; errorCount = 0;
+  var sections = sectionId ? [document.getElementById(sectionId)] : Array.from(document.querySelectorAll('.content-section'));
+  sections.forEach(function(sec){
+    if(!sec) return;
+    var title = (sec.querySelector('h2')||{}).textContent || '';
+    sec.querySelectorAll('p').forEach(function(p){
+      var txt = p.textContent.replace(/\s+/g,' ').trim();
+      if(!txt) return;
+      splitChunks(txt).forEach(function(c){ queue.push({text:c, para:p, sectionId:sec.id, sectionTitle:title.trim()}); });
+    });
+  });
+  updateProgress();
+}
 
-        synth.onvoiceschanged = () => {};
-    </script>
+function pickVoice(voices){
+  if(!voices.length) return null;
+  var pref = [
+    function(v){ return v.lang==='es-MX' && /google/i.test(v.name); },
+    function(v){ return v.lang==='es-MX'; },
+    function(v){ return v.lang && v.lang.indexOf('es')===0 && /sabina|microsoft/i.test(v.name); },
+    function(v){ return v.lang && v.lang.indexOf('es')===0; }
+  ];
+  for(var i=0;i<pref.length;i++){ var f=voices.find(pref[i]); if(f) return f; }
+  return voices[0];
+}
+
+function loadVoices(){
+  if(!supported) return;
+  var voices = synth.getVoices().filter(function(v){ return v.lang && v.lang.indexOf('es')===0; });
+  var sel = document.getElementById('voice-select');
+  sel.innerHTML = '';
+  if(!voices.length){
+    var o=document.createElement('option'); o.textContent='Cargando voces…'; sel.appendChild(o); return;
+  }
+  voices.forEach(function(v){
+    var o=document.createElement('option'); o.value=v.voiceURI; o.textContent=v.name+' ('+v.lang+')'; sel.appendChild(o);
+  });
+  var best = pickVoice(voices);
+  if(best){ selectedVoiceURI = best.voiceURI; sel.value = best.voiceURI; }
+}
+if(supported){
+  loadVoices();
+  if(typeof synth.onvoiceschanged !== 'undefined') synth.onvoiceschanged = loadVoices;
+  // En Android las voces a veces llegan tarde: reintentar 1s después.
+  setTimeout(loadVoices, 1000);
+} else {
+  setStatus('Tu navegador no soporta lectura en voz alta. Puedes leer la historia directamente.');
+  playBtn.disabled = true;
+}
+
+function changeVoice(uri){ selectedVoiceURI = uri; if(state==='playing') restartCurrentChunk(); }
+function changeVolume(v){ currentVolume = parseFloat(v); /* se aplica en el siguiente fragmento */ }
+function changeSpeed(rate){
+  currentRate = rate;
+  document.querySelectorAll('.speed-btn').forEach(function(b){ b.classList.toggle('active', parseFloat(b.getAttribute('data-rate'))===rate); });
+  if(state==='playing') restartCurrentChunk();
+}
+
+function clearHighlight(){
+  document.querySelectorAll('.reading-highlight').forEach(function(p){ p.classList.remove('reading-highlight'); });
+  document.querySelectorAll('.content-section.playing').forEach(function(s){ s.classList.remove('playing'); });
+  document.querySelectorAll('.btn-read-section.active').forEach(function(b){ b.classList.remove('active'); });
+}
+function highlightCurrent(){
+  if(!queue.length || currentIndex>=queue.length) return;
+  var item = queue[currentIndex];
+  clearHighlight();
+  if(item.para){
+    item.para.classList.add('reading-highlight');
+    var sec = document.getElementById(item.sectionId);
+    if(sec){
+      sec.classList.add('playing');
+      var btn = sec.querySelector('.btn-read-section'); if(btn) btn.classList.add('active');
+    }
+    // Scroll solo cuando cambia el párrafo, no en cada palabra.
+    item.para.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  sectionText.textContent = item.sectionTitle || '—';
+}
+function updateProgress(){
+  var total = queue.length, done = Math.min(currentIndex, total);
+  progressBar.style.width = total ? (done/total*100)+'%' : '0%';
+  progressText.textContent = done+' / '+total+' fragmentos';
+}
+
+function startWatchdog(){
+  stopWatchdog();
+  // Truco para Chrome: resume() periódico evita que la voz se quede colgada.
+  resumeTimer = setInterval(function(){ if(state==='playing' && synth && !synth.paused){ try{ synth.resume(); }catch(e){} } }, 4000);
+}
+function stopWatchdog(){ if(resumeTimer){ clearInterval(resumeTimer); resumeTimer=null; } }
+
+function speakCurrent(){
+  if(currentIndex >= queue.length){ finishReading(); return; }
+  var item = queue[currentIndex];
+  highlightCurrent(); updateProgress();
+  setStatus('Reproduciendo… ' + (item.sectionTitle||''));
+  var u = new SpeechSynthesisUtterance(item.text);
+  u.lang = 'es-MX'; u.rate = currentRate; u.volume = currentVolume; u.pitch = 1;
+  var voices = synth.getVoices();
+  var v = voices.find(function(x){ return x.voiceURI===selectedVoiceURI; }) || pickVoice(voices);
+  if(v) u.voice = v;
+  u.onend = function(){
+    if(state!=='playing') return;
+    errorCount = 0; currentIndex++; updateProgress(); speakCurrent();
+  };
+  u.onerror = function(e){
+    if(state!=='playing') return;
+    errorCount++;
+    if(errorCount > 3){ setStatus('El audio se detuvo por un error del navegador. Pulsa reproducir para intentarlo de nuevo.'); stopAudio(); return; }
+    currentIndex++; updateProgress(); setTimeout(speakCurrent, 250);
+  };
+  synth.speak(u);
+}
+function restartCurrentChunk(){
+  if(state!=='playing') return;
+  try{ synth.cancel(); }catch(e){}
+  setTimeout(speakCurrent, 80);
+}
+function finishReading(){
+  state='idle'; stopWatchdog(); setPlayIcon(); clearHighlight(); updateProgress();
+  setStatus('Historia terminada. 🎉');
+  sectionText.textContent='—';
+}
+function stopAudio(){
+  state='idle'; stopWatchdog();
+  try{ synth.cancel(); }catch(e){}
+  currentIndex=0; clearHighlight(); updateProgress(); setPlayIcon();
+  setStatus('Detenido. Pulsa reproducir para empezar de nuevo.');
+  sectionText.textContent='—';
+}
+function togglePlayPause(){
+  if(!supported){ setStatus('Tu navegador no soporta lectura en voz alta.'); return; }
+  if(state==='playing'){
+    // Pausa real en Android: cancelar y reanudar desde el fragmento actual.
+    state='paused'; stopWatchdog();
+    try{ synth.cancel(); }catch(e){}
+    setPlayIcon(); setStatus('Pausado. Pulsa reproducir para continuar donde ibas.');
+    return;
+  }
+  if(state==='paused'){
+    state='playing'; setPlayIcon(); startWatchdog(); speakCurrent(); return;
+  }
+  // idle: empezar la historia completa
+  startGlobal();
+}
+function startGlobal(){
+  if(!supported) return;
+  try{ synth.cancel(); }catch(e){}
+  buildQueue(null);
+  if(!queue.length){ setStatus('No hay texto para leer.'); return; }
+  state='playing'; setPlayIcon(); startWatchdog(); speakCurrent();
+}
+function readSection(sectionId){
+  if(!supported){ setStatus('Tu navegador no soporta lectura en voz alta.'); return; }
+  try{ synth.cancel(); }catch(e){}
+  buildQueue(sectionId);
+  if(!queue.length) return;
+  state='playing'; setPlayIcon(); startWatchdog(); speakCurrent();
+  document.getElementById('player').scrollIntoView({behavior:'smooth', block:'start'});
+}
+// Si el usuario cambia de app/pestaña, pausar para no perder el lugar.
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden && state==='playing') togglePlayPause();
+});
+</script>
 </body>
 </html>
