@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juan Carlos Pérez - Fundador de Stack Labs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0e1a;
+            --bg-2: #0f1420;
+            --card: #121826;
+            --text: #e8ecf4;
+            --text-muted: #8b94ab;
+            --accent: #00d4ff;
+            --accent-2: #7b61ff;
+            --border: #1f2740;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+
+        /* Fondo de rejilla Tech */
+        .grid-bg {
+            position: fixed; inset: 0; pointer-events: none; z-index: -1;
+            background-image: linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+        }
+
+        /* HERO SECTION */
+        header {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(0,212,255,0.05) 0%, rgba(10,14,26,1) 100%);
+            border-bottom: 1px solid var(--border);
+        }
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            margin-bottom: 24px;
+        }
+        header h1 { font-size: 2.5rem; color: white; margin-bottom: 10px; }
+        header h1 span { color: var(--accent); }
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+        /* SECCIONES DE TEXTO (Capítulos) */
+        .content-section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Línea de acento superior en las tarjetas */
+        .content-section::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        }
+
+        .content-section h2 {
+            color: var(--text);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .content-section h2 span { color: var(--accent); font-size: 1.2rem; }
+        
+        .content-section p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+        .content-section p strong, .content-section p em {
+            color: var(--text);
+        }
+
+        /* BADGES / TAGS */
+        .tags-container { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .tag {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .tag.purple {
+            background: rgba(123, 97, 255, 0.1);
+            color: #a58bff;
+            border-color: rgba(123, 97, 255, 0.3);
+        }
+
+        /* BOTONES */
+        .cta-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #0a0e1a;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.5);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .content-section { padding: 25px; }
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <!-- HEADER / HERO -->
+    <header>
+        <img class="profile-photo" 
+             src="https://raw.githubusercontent.com/celides/stack_labs-/main/ingjuanstacklabs.jpg" 
+             alt="Juan Carlos Pérez Martínez"
+             onerror="this.src='https://ui-avatars.com/api/?name=JC+Perez&background=00d4ff&color=0a0e1a&size=180'">
+        <h1>Juan Carlos Pérez <span>Martínez</span></h1>
+        <div class="subtitle">Fundador & Arquitecto de Software en Stack Labs</div>
+    </header>
+
+    <div class="container">
+        
+        <!-- CAPÍTULO 1 -->
+        <section class="content-section">
+            <h2><span>01.</span> La Tabla de Excel y la Chispa</h2>
+            <p>Todo comenzó en las trincheras de un call center de una aerolínea nacional. Mi día a día era la automatización de lo imposible. Tenía un compañero abogado que amaba el software que le hice para su despacho. Pero fue un amigo contador quien me dio la verdadera lección.</p>
+            
+            <p>En la aerolínea, teníamos que hacer cálculos complejos: dividir tarifas, sacar porcentajes del 30%, repartir montos entre uno, tres o cinco pasajeros. El contador, en un acto de genialidad, creó una tabla en Excel para automatizarlo. Cuando la vi funcionar, se me encendió el foco. Me dije a mí mismo: <em>"Yo puedo hacerlo mejor"</em>.</p>
+            
+            <p>Y vaya que lo hice. Mientras él hacía varios clics, mi sistema solo necesitaba el número de reserva. Automáticamente calculaba todo, aplicaba los porcentajes exactos de la aerolínea y te daba un botón para copiar todos los resultados en un solo clic. Le puse atajos de teclado, un mapa virtual y tutoriales paso a paso. Era el sueño de cualquier agente.</p>
+        </section>
+
+        <!-- CAPÍTULO 2 -->
+        <section class="content-section">
+            <h2><span>02.</span> El Miedo de los Jefes y la Rebelión</h2>
+            <p>Pero como en toda gran historia de innovación, llegó la burocracia. Los jefes se asustaron. No entendían cómo algo tan rápido y eficiente podía estar fuera de su control. Me pidieron que dejara de usar la aplicación.</p>
+            
+            <p>¿Rendirme? Jamás. Si no podía usarla para trabajar, la usaría para jugar. Me encerré a programar y le agregué cuatro videojuegos. Y luego, miré la plataforma oficial de la empresa: solo tenía dos temas, azul y rosa. Me pareció deprimente. Así que diseñé <strong>20 skins</strong>: coches, barcos, deportes. La convertí en una experiencia divertida.</p>
+        </section>
+
+        <!-- EL ADN -->
+        <section class="content-section">
+            <h2><span>03.</span> El ADN de Stack Labs</h2>
+            <p>Esa experiencia me marcó. Aprendí que la tecnología no tiene que ser gris, aburrida ni dar miedo. Tiene que ser rápida, precisa y, sobre todo, <strong>tiene que dar gusto usarla</strong>. Hoy, como Fundador de Stack Labs, lidero una red de +150 ingenieros. No hacemos software corporativo tradicional; construimos herramientas que resuelven dolores reales, que se adaptan a ti y que te devuelven el tiempo para que tú también puedas disfrutar de tu vida.</p>
+            <div class="tags-container">
+                <span class="tag">Desarrollo Full Stack</span>
+                <span class="tag">Inteligencia Artificial</span>
+                <span class="tag">Arquitectura Serverless</span>
+                <span class="tag purple">Liderazgo Operativo</span>
+                <span class="tag purple">Gamificación</span>
+                <span class="tag purple">Diseño UX/UI</span>
+            </div>
+        </section>
+
+        <!-- BOTONES DE ACCIÓN -->
+        <div class="cta-group">
+            <a href="https://stacklabs-three.vercel.app/" class="btn btn-primary" target="_blank">
+                🚀 Conoce el ecosistema Stack Labs
+            </a>
+            <a href="https://wa.me/524464044521?text=Hola%20Juan%20Carlos,%20le%C3%AD%20tu%20historia%20y%20quiero%20saber%20m%C3%A1s%20de%20Stack%20Labs." class="btn btn-outline" target="_blank">
+                💬 Contactar por WhatsApp
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
