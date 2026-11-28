@@ -9,14 +9,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0a0e1a;
-            --bg-2: #0f1420;
-            --card: #121826;
+            --bg: #061127; /* Azul profundo de tu logo */
+            --bg-card: #0b1a35;
             --text: #e8ecf4;
-            --text-muted: #8b94ab;
-            --accent: #00d4ff;
-            --accent-2: #7b61ff;
-            --border: #1f2740;
+            --text-muted: #8b9bb4;
+            --accent-green: #00ff41;
+            --accent-blue: #00d4ff;
+            --border: #1a2f52;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,103 +26,171 @@
             color: var(--text);
             line-height: 1.7;
             -webkit-font-smoothing: antialiased;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 212, 255, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 255, 65, 0.05), transparent 25%);
         }
 
         h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
 
-        /* Fondo de rejilla Tech */
-        .grid-bg {
-            position: fixed; inset: 0; pointer-events: none; z-index: -1;
-            background-image: linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
-            background-size: 48px 48px;
-            mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-        }
-
         /* HERO SECTION */
         header {
-            padding: 80px 20px;
+            padding: 80px 20px 60px;
             text-align: center;
-            background: linear-gradient(180deg, rgba(0,212,255,0.05) 0%, rgba(10,14,26,1) 100%);
             border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, rgba(6,17,39,0) 0%, rgba(6,17,39,1) 100%);
         }
         .profile-photo {
-            width: 180px;
-            height: 180px;
+            width: 170px;
+            height: 170px;
             border-radius: 50%;
-            border: 3px solid var(--accent);
+            border: 3px solid var(--accent-green);
             object-fit: cover;
-            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.2), 0 0 60px rgba(0, 212, 255, 0.1);
             margin-bottom: 24px;
         }
-        header h1 { font-size: 2.5rem; color: white; margin-bottom: 10px; }
-        header h1 span { color: var(--accent); }
-        .subtitle {
-            font-size: 1.2rem;
+        
+        .slogan {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .slogan span { color: var(--accent-green); }
+
+        .author-line {
+            font-size: 1.1rem;
+            color: var(--accent-blue);
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        .author-title {
+            font-size: 0.95rem;
             color: var(--text-muted);
-            font-weight: 400;
-            max-width: 600px;
-            margin: 0 auto;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
         /* CONTENEDOR PRINCIPAL */
-        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+        .container { max-width: 850px; margin: 0 auto; padding: 40px 20px 80px; }
 
         /* SECCIONES DE TEXTO (Capítulos) */
         .content-section {
-            background: var(--card);
+            background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 40px;
-            margin-bottom: 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
             position: relative;
-            overflow: hidden;
         }
-        
-        /* Línea de acento superior en las tarjetas */
         .content-section::before {
             content: '';
-            position: absolute; top: 0; left: 0; right: 0; height: 3px;
-            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+            background: linear-gradient(180deg, var(--accent-green), var(--accent-blue));
+            border-radius: 12px 0 0 12px;
         }
 
         .content-section h2 {
-            color: var(--text);
-            font-size: 1.6rem;
+            color: white;
+            font-size: 1.5rem;
             margin-bottom: 20px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        .content-section h2 span { color: var(--accent); font-size: 1.2rem; }
+        .content-section h2 span { color: var(--accent-blue); font-size: 1.2rem; }
         
         .content-section p {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             color: var(--text-muted);
             font-size: 1.05rem;
         }
-        .content-section p strong, .content-section p em {
-            color: var(--text);
-        }
+        .content-section p strong, .content-section p em { color: white; }
 
-        /* BADGES / TAGS */
-        .tags-container { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-        .tag {
-            background: rgba(0, 212, 255, 0.1);
-            color: var(--accent);
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.9rem;
+        /* REPRODUCTOR DE AUDIO PREMIUM */
+        .audio-player-wrapper {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .btn-audio-main {
+            background: rgba(0, 255, 65, 0.1);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 1rem;
             font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
         }
-        .tag.purple {
-            background: rgba(123, 97, 255, 0.1);
-            color: #a58bff;
-            border-color: rgba(123, 97, 255, 0.3);
+        .btn-audio-main:hover {
+            background: var(--accent-green);
+            color: var(--bg);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
         }
 
-        /* BOTONES */
+        /* Panel de controles oculto por defecto */
+        .audio-controls-panel {
+            display: none;
+            background: #0b1a35;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .audio-controls-panel.active { display: flex; }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .btn-ctrl {
+            background: var(--border);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: 0.2s;
+        }
+        .btn-ctrl:hover { background: var(--accent-blue); color: var(--bg); }
+        .btn-ctrl.play-btn { background: var(--accent-green); color: var(--bg); width: 50px; height: 50px; font-size: 1.4rem;}
+
+        .speed-btn {
+            background: transparent; border: 1px solid var(--border); color: var(--text-muted);
+            padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: 600;
+        }
+        .speed-btn.active { background: var(--accent-blue); color: var(--bg); border-color: var(--accent-blue); }
+
+        .volume-slider {
+            width: 80px;
+            accent-color: var(--accent-green);
+            cursor: pointer;
+        }
+
+        /* BOTONES DE ACCIÓN */
         .cta-group {
             display: flex;
             gap: 15px;
@@ -141,95 +208,198 @@
             font-size: 1rem;
             font-weight: 600;
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: all 0.3s;
             cursor: pointer;
             border: none;
         }
         .btn-primary {
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            color: #0a0e1a;
-            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+            color: var(--bg);
+            box-shadow: 0 4px 15px rgba(0, 255, 65, 0.2);
         }
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.5);
-        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0, 255, 65, 0.4); }
         .btn-outline {
             background: transparent;
             color: var(--text);
             border: 1px solid var(--border);
         }
-        .btn-outline:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
+        .btn-outline:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
 
-        /* RESPONSIVE */
         @media (max-width: 600px) {
             .content-section { padding: 25px; }
-            header h1 { font-size: 2rem; }
+            .slogan { font-size: 1.5rem; }
+            .audio-controls-panel { flex-direction: column; }
         }
     </style>
 </head>
 <body>
-
-    <div class="grid-bg"></div>
 
     <!-- HEADER / HERO -->
     <header>
         <img class="profile-photo" 
              src="https://raw.githubusercontent.com/celides/stack_labs-/main/ingjuanstacklabs.jpg" 
              alt="Juan Carlos Pérez Martínez"
-             onerror="this.src='https://ui-avatars.com/api/?name=JC+Perez&background=00d4ff&color=0a0e1a&size=180'">
-        <h1>Juan Carlos Pérez <span>Martínez</span></h1>
-        <div class="subtitle">Fundador & Arquitecto de Software en Stack Labs</div>
+             onerror="this.src='https://ui-avatars.com/api/?name=JC+Perez&background=00ff41&color=061127&size=170'">
+        
+        <div class="slogan">
+            Software que resuelve.<br>
+            <span>Ingeniería que trasciende.</span>
+        </div>
+        
+        <div class="author-line">Juan Carlos Pérez Martínez</div>
+        <div class="author-title">MetaStack Engineer, Fundador de Stack Labs</div>
     </header>
 
     <div class="container">
         
-        <!-- CAPÍTULO 1 -->
-        <section class="content-section">
-            <h2><span>01.</span> La Tabla de Excel y la Chispa</h2>
-            <p>Todo comenzó en las trincheras de un call center de una aerolínea nacional. Mi día a día era la automatización de lo imposible. Tenía un compañero abogado que amaba el software que le hice para su despacho. Pero fue un amigo contador quien me dio la verdadera lección.</p>
+        <!-- CONTROLES DE AUDIO -->
+        <div class="audio-player-wrapper">
+            <button class="btn-audio-main" onclick="toggleAudioPanel()">
+                🔊 Escuchar mi historia
+            </button>
             
-            <p>En la aerolínea, teníamos que hacer cálculos complejos: dividir tarifas, sacar porcentajes del 30%, repartir montos entre uno, tres o cinco pasajeros. El contador, en un acto de genialidad, creó una tabla en Excel para automatizarlo. Cuando la vi funcionar, se me encendió el foco. Me dije a mí mismo: <em>"Yo puedo hacerlo mejor"</em>.</p>
-            
-            <p>Y vaya que lo hice. Mientras él hacía varios clics, mi sistema solo necesitaba el número de reserva. Automáticamente calculaba todo, aplicaba los porcentajes exactos de la aerolínea y te daba un botón para copiar todos los resultados en un solo clic. Le puse atajos de teclado, un mapa virtual y tutoriales paso a paso. Era el sueño de cualquier agente.</p>
-        </section>
-
-        <!-- CAPÍTULO 2 -->
-        <section class="content-section">
-            <h2><span>02.</span> El Miedo de los Jefes y la Rebelión</h2>
-            <p>Pero como en toda gran historia de innovación, llegó la burocracia. Los jefes se asustaron. No entendían cómo algo tan rápido y eficiente podía estar fuera de su control. Me pidieron que dejara de usar la aplicación.</p>
-            
-            <p>¿Rendirme? Jamás. Si no podía usarla para trabajar, la usaría para jugar. Me encerré a programar y le agregué cuatro videojuegos. Y luego, miré la plataforma oficial de la empresa: solo tenía dos temas, azul y rosa. Me pareció deprimente. Así que diseñé <strong>20 skins</strong>: coches, barcos, deportes. La convertí en una experiencia divertida.</p>
-        </section>
-
-        <!-- EL ADN -->
-        <section class="content-section">
-            <h2><span>03.</span> El ADN de Stack Labs</h2>
-            <p>Esa experiencia me marcó. Aprendí que la tecnología no tiene que ser gris, aburrida ni dar miedo. Tiene que ser rápida, precisa y, sobre todo, <strong>tiene que dar gusto usarla</strong>. Hoy, como Fundador de Stack Labs, lidero una red de +150 ingenieros. No hacemos software corporativo tradicional; construimos herramientas que resuelven dolores reales, que se adaptan a ti y que te devuelven el tiempo para que tú también puedas disfrutar de tu vida.</p>
-            <div class="tags-container">
-                <span class="tag">Desarrollo Full Stack</span>
-                <span class="tag">Inteligencia Artificial</span>
-                <span class="tag">Arquitectura Serverless</span>
-                <span class="tag purple">Liderazgo Operativo</span>
-                <span class="tag purple">Gamificación</span>
-                <span class="tag purple">Diseño UX/UI</span>
+            <div class="audio-controls-panel" id="audio-panel">
+                <div class="control-group">
+                    <button class="btn-ctrl" onclick="changeSpeed(0.8, this)">🐢</button>
+                    <button class="btn-ctrl play-btn" id="play-btn" onclick="togglePlay()">▶</button>
+                    <button class="btn-ctrl" onclick="changeSpeed(1.5, this)">🐇</button>
+                </div>
+                <div class="control-group">
+                    <span>Velocidad:</span>
+                    <button class="speed-btn active" id="speed-1" onclick="changeSpeed(1, this)">1x</button>
+                </div>
+                <div class="control-group">
+                    <span>🔊</span>
+                    <input type="range" class="volume-slider" id="volume-control" min="0" max="1" step="0.1" value="1" oninput="changeVolume(this.value)">
+                </div>
             </div>
-        </section>
+        </div>
+
+        <!-- HISTORIA PARA EL AUDIO -->
+        <div id="story-text">
+            <!-- CAPÍTULO 1 -->
+            <section class="content-section">
+                <h2><span>01.</span> El Primer Creyente (El Abogado)</h2>
+                <p>Todo comenzó en las trincheras de un call center de una aerolínea nacional. Mi día a día era una espiral de tareas repetitivas: recolectar datos, hacer cálculos, redactar los mismos comentarios. En lugar de quejarme, me pregunté: <em>"¿Cómo puedo automatizar esto?"</em>.</p>
+                
+                <p>Desarrollé mi primera herramienta y el impacto fue inmediato. Pero el momento que lo cambió todo fue cuando un compañero mío, que era abogado a medio tiempo, lo vio en acción. Quedó tan fascinado que me dijo: <strong>"Necesito esto para mi despacho"</strong>. Le dije que sí, y así nació el primer software de Stack Labs enfocado en el sector legal.</p>
+            </section>
+
+            <!-- CAPÍTULO 2 -->
+            <section class="content-section">
+                <h2><span>02.</span> La Lección del Contador</h2>
+                <p>El éxito con el abogado me motivó a ir por más. Un amigo contador que también trabajaba en el call center, había creado una tabla de Excel para automatizar los cálculos complejos de las tarifas aéreas: dividir montos, sacar porcentajes, repartir entre pasajeros. Cuando la vi, mi mente de ingeniero se encendió. Me dije: <em>"Yo puedo hacerlo mejor"</em>.</p>
+                
+                <p>Y vaya que lo hice. Mientras él hacía múltiples clics en su Excel, mi sistema solo necesitaba el número de reserva. Automáticamente calculaba todo con los porcentajes exactos y un botón para copiar los resultados. Le agregué atajos de teclado y tutoriales paso a paso. Era el sueño de cualquier agente.</p>
+            </section>
+
+            <!-- CAPÍTULO 3 -->
+            <section class="content-section">
+                <h2><span>03.</span> El Miedo de los Jefes y la Rebelión</h2>
+                <p>Como en toda historia de innovación, llegó la burocracia. Los jefes de la aerolínea se asustaron; no entendían cómo algo tan rápido y eficiente estaba fuera de su control y me pidieron dejar de usarlo.</p>
+                
+                <p>¿Rendirme? Jamás. Si no podía usarlo para trabajar, lo usaría para jugar. Me encerré a programar y le agregué cuatro videojuegos. Y luego, miré la plataforma oficial de la empresa: solo tenía dos temas, azul y rosa. Me pareció deprimente. Así que diseñé <strong>20 skins</strong>: coches, barcos, deportes. La convertí en una experiencia divertida.</p>
+            </section>
+
+            <!-- EL ADN -->
+            <section class="content-section">
+                <h2><span>04.</span> El Nacimiento de Stack Labs</h2>
+                <p>Esa experiencia me marcó para siempre. Aprendí que la tecnología no tiene que ser gris, aburrida ni dar miedo. Tiene que ser rápida, precisa y, sobre todo, <strong>tiene que dar gusto usarla</strong>. </p>
+                <p>Hoy, como Fundador y MetaStack Engineer de Stack Labs, lidero una red de más de 150 ingenieros (formados en programas como Funval). Construimos software para abogados, contadores e industrias: desde Cronos y Bunker Legal, hasta DCC Toolbox. No hacemos software corporativo tradicional; construimos herramientas que resuelven dolores reales y que te devuelven el tiempo.</p>
+            </section>
+        </div>
 
         <!-- BOTONES DE ACCIÓN -->
         <div class="cta-group">
             <a href="https://stacklabs-three.vercel.app/" class="btn btn-primary" target="_blank">
-                🚀 Conoce el ecosistema Stack Labs
+                🚀 Conoce el ecosistema
             </a>
-            <a href="https://wa.me/524464044521?text=Hola%20Juan%20Carlos,%20le%C3%AD%20tu%20historia%20y%20quiero%20saber%20m%C3%A1s%20de%20Stack%20Labs." class="btn btn-outline" target="_blank">
-                💬 Contactar por WhatsApp
+            <a href="https://wa.me/524464044521" class="btn btn-outline" target="_blank">
+                💬 WhatsApp
             </a>
         </div>
 
     </div>
 
+    <script>
+        // ── LÓGICA DEL REPRODUCTOR DE VOZ ──
+        let synth = window.speechSynthesis;
+        let utterance = null;
+        let isPlaying = false;
+        let currentRate = 1;
+        let currentVolume = 1;
+
+        // Mostrar/Ocultar controles
+        function toggleAudioPanel() {
+            const panel = document.getElementById('audio-panel');
+            panel.classList.toggle('active');
+        }
+
+        function togglePlay() {
+            const playBtn = document.getElementById('play-btn');
+            
+            if (synth.speaking && !synth.paused) {
+                synth.pause();
+                playBtn.innerHTML = '▶';
+                isPlaying = false;
+            } else if (synth.paused) {
+                synth.resume();
+                playBtn.innerHTML = '⏸';
+                isPlaying = true;
+            } else {
+                // Iniciar desde cero
+                synth.cancel(); // Limpiar si había algo
+                const storyText = document.getElementById('story-text').innerText;
+                
+                utterance = new SpeechSynthesisUtterance(storyText);
+                utterance.lang = 'es-MX';
+                utterance.rate = currentRate;
+                utterance.volume = currentVolume;
+                
+                // Buscar voz en español
+                const voices = synth.getVoices();
+                const esVoice = voices.find(v => v.lang.startsWith('es'));
+                if (esVoice) utterance.voice = esVoice;
+
+                utterance.onend = () => {
+                    playBtn.innerHTML = '▶';
+                    isPlaying = false;
+                };
+
+                synth.speak(utterance);
+                playBtn.innerHTML = '⏸';
+                isPlaying = true;
+            }
+        }
+
+        function changeSpeed(rate, btn) {
+            currentRate = rate;
+            if (utterance) {
+                utterance.rate = rate;
+            }
+            
+            // Actualizar UI de botones de velocidad
+            document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+            
+            // Si el botón clickeado es uno de texto (1x), lo activamos
+            if(btn.innerText.includes('x')) {
+                btn.classList.add('active');
+            } else {
+                // Si es la tortuga o el conejo, activamos el botón "Custom" o simplemente mostramos feedback
+                // Para simplificar, si le pican a la tortuga o conejo, reanudamos el audio si estaba pausado
+                if(synth.paused) togglePlay();
+            }
+        }
+
+        function changeVolume(val) {
+            currentVolume = parseFloat(val);
+            if (utterance) {
+                utterance.volume = currentVolume;
+            }
+        }
+
+        // Precargar voces
+        synth.onvoiceschanged = () => {};
+    </script>
 </body>
 </html>
