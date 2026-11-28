@@ -160,6 +160,9 @@
       <select class="voice-select" id="lang-select" onchange="changeLang(this.value)">
         <option value="es-MX" selected>Español</option>
         <option value="en-US">English</option>
+        <option value="pt-BR">Português</option>
+        <option value="fr-FR">Français</option>
+        <option value="de-DE">Deutsch</option>
       </select>
       <label for="voice-select" style="color:var(--text-muted);font-size:.9rem">Voz:</label>
       <select class="voice-select" id="voice-select" onchange="changeVoice(this.value)"></select>
@@ -326,7 +329,8 @@ function changeLang(lang){
   currentLang = lang;
   loadVoices();
   if(state==='playing') restartCurrentChunk();
-  setStatus(lang==='en-US' ? 'Idioma: English. La voz leerá el texto en inglés, no lo traduce.' : 'Idioma: Español.');
+  var names = {'es-MX':'Español','en-US':'English','pt-BR':'Português','fr-FR':'Français','de-DE':'Deutsch'};
+  setStatus('Idioma: ' + (names[lang] || lang) + '. La voz leerá el texto en ese idioma, no lo traduce. Si tu teléfono no tiene esa voz instalada, usará la más cercana.');
 }
 function changeVolume(v){ currentVolume = parseFloat(v); /* se aplica en el siguiente fragmento */ }
 function changeSpeed(rate){
