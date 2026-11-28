@@ -80,11 +80,13 @@
   .btn-ctrl{background:var(--border);border:0;color:var(--text);min-width:44px;height:44px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;padding:0 10px}
   .btn-ctrl.play{background:var(--grad);color:var(--accent-ink);width:56px;height:56px;font-size:1.4rem}
   .btn-ctrl.stop{border-radius:22px;font-size:.85rem;font-weight:600}
-  .speed-btn{background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:7px 11px;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:600}
-  .speed-btn.active{background:var(--accent-2);color:var(--accent-ink);border-color:var(--accent-2)}
   .voice-select{background:var(--bg-card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px;max-width:220px;font-family:var(--font-body)}
   .volume-slider{width:90px;accent-color:var(--accent);cursor:pointer}
-  .player-hint{font-size:.82rem;color:var(--text-muted);margin-top:12px}
+  .speed-wrap{flex:1;min-width:220px}
+  .speed-slider{width:100%;accent-color:var(--accent);cursor:pointer}
+  .speed-ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--text-muted);margin-top:2px}
+  .speed-ticks b{color:var(--text);font-weight:600}
+  .follow-btn{background:transparent;border:1px solid var(--border);color:var(--accent-2);padding:7px 12px;border-radius:20px;cursor:pointer;font-size:.82rem;font-weight:600}
   /* Secciones */
   .content-section{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px 35px;margin-bottom:28px;box-shadow:var(--shadow);position:relative;transition:border-color .3s}
   .content-section::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--grad);border-radius:12px 0 0 12px}
@@ -142,20 +144,28 @@
     <div class="player-row">
       <button class="btn-ctrl play" id="play-btn" onclick="togglePlayPause()" aria-label="Reproducir o pausar">▶</button>
       <button class="btn-ctrl stop" onclick="stopAudio()">■ Detener</button>
-      <span style="color:var(--text-muted);font-size:.9rem">Velocidad:</span>
-      <button class="speed-btn" data-rate="0.8" onclick="changeSpeed(0.8)">0.8x</button>
-      <button class="speed-btn active" data-rate="1" onclick="changeSpeed(1)">1x</button>
-      <button class="speed-btn" data-rate="1.25" onclick="changeSpeed(1.25)">1.25x</button>
-      <button class="speed-btn" data-rate="1.5" onclick="changeSpeed(1.5)">1.5x</button>
+      <button class="follow-btn" onclick="followReading()" title="Ir al párrafo que se está leyendo">📍 Seguir lectura</button>
     </div>
 
     <div class="player-row">
+      <span style="color:var(--text-muted);font-size:.9rem;white-space:nowrap">Velocidad <b id="speed-value" style="color:var(--text)">1x</b></span>
+      <div class="speed-wrap">
+        <input type="range" class="speed-slider" id="speed-control" min="0.5" max="2" step="0.05" value="1" oninput="changeSpeed(parseFloat(this.value))" aria-label="Velocidad de lectura">
+        <div class="speed-ticks"><span>🐢 0.5x</span><span>0.8x</span><span><b>1x</b></span><span>1.25x</span><span>1.5x</span><span>2x 🐇</span></div>
+      </div>
+    </div>
+
+    <div class="player-row">
+      <label for="lang-select" style="color:var(--text-muted);font-size:.9rem">Idioma:</label>
+      <select class="voice-select" id="lang-select" onchange="changeLang(this.value)">
+        <option value="es-MX" selected>Español</option>
+        <option value="en-US">English</option>
+      </select>
       <label for="voice-select" style="color:var(--text-muted);font-size:.9rem">Voz:</label>
       <select class="voice-select" id="voice-select" onchange="changeVoice(this.value)"></select>
       <span style="color:var(--text-muted);font-size:.9rem">🔊</span>
       <input type="range" class="volume-slider" id="volume-control" min="0" max="1" step="0.1" value="1" oninput="changeVolume(this.value)" aria-label="Volumen">
     </div>
-    <p class="player-hint">Si el audio se corta en tu teléfono, es un fallo conocido de Chrome/Android con textos largos. Esta versión lo lee por fragmentos cortos, así no se detiene a la mitad. Pausar y reanudar vuelve al fragmento actual, no al inicio.</p>
   </div>
 
   <div id="story-container">
@@ -228,7 +238,8 @@ var queue = [];            // [{text, para, sectionId, sectionTitle}]
 var currentIndex = 0;
 var state = 'idle';        // idle | playing | paused
 var currentRate = 1, currentVolume = 1, selectedVoiceURI = '';
-var errorCount = 0, resumeTimer = null;
+var currentLang = 'es-MX'; // Español por defecto; English cambia voz y pronunciación, no traduce el texto
+var errorCount = 0, resumeTimer = null, speedTimer = null;
 
 var statusEl = document.getElementById('audio-status');
 var playBtn = document.getElementById('play-btn');
@@ -275,11 +286,11 @@ function buildQueue(sectionId){
 
 function pickVoice(voices){
   if(!voices.length) return null;
+  var prefix = currentLang.slice(0,2);
   var pref = [
-    function(v){ return v.lang==='es-MX' && /google/i.test(v.name); },
-    function(v){ return v.lang==='es-MX'; },
-    function(v){ return v.lang && v.lang.indexOf('es')===0 && /sabina|microsoft/i.test(v.name); },
-    function(v){ return v.lang && v.lang.indexOf('es')===0; }
+    function(v){ return v.lang===currentLang && /google/i.test(v.name); },
+    function(v){ return v.lang===currentLang; },
+    function(v){ return v.lang && v.lang.indexOf(prefix)===0; }
   ];
   for(var i=0;i<pref.length;i++){ var f=voices.find(pref[i]); if(f) return f; }
   return voices[0];
@@ -287,7 +298,8 @@ function pickVoice(voices){
 
 function loadVoices(){
   if(!supported) return;
-  var voices = synth.getVoices().filter(function(v){ return v.lang && v.lang.indexOf('es')===0; });
+  var prefix = currentLang.slice(0,2);
+  var voices = synth.getVoices().filter(function(v){ return v.lang && v.lang.indexOf(prefix)===0; });
   var sel = document.getElementById('voice-select');
   sel.innerHTML = '';
   if(!voices.length){
@@ -310,11 +322,28 @@ if(supported){
 }
 
 function changeVoice(uri){ selectedVoiceURI = uri; if(state==='playing') restartCurrentChunk(); }
+function changeLang(lang){
+  currentLang = lang;
+  loadVoices();
+  if(state==='playing') restartCurrentChunk();
+  setStatus(lang==='en-US' ? 'Idioma: English. La voz leerá el texto en inglés, no lo traduce.' : 'Idioma: Español.');
+}
 function changeVolume(v){ currentVolume = parseFloat(v); /* se aplica en el siguiente fragmento */ }
 function changeSpeed(rate){
   currentRate = rate;
-  document.querySelectorAll('.speed-btn').forEach(function(b){ b.classList.toggle('active', parseFloat(b.getAttribute('data-rate'))===rate); });
-  if(state==='playing') restartCurrentChunk();
+  var label = document.getElementById('speed-value');
+  if(label) label.textContent = rate.toFixed(2).replace(/0+$/,'').replace(/\.$/,'') + 'x';
+  // Al arrastrar la barra no reiniciar en cada paso: esperar a soltar (300 ms sin mover).
+  if(state==='playing'){
+    clearTimeout(speedTimer);
+    speedTimer = setTimeout(restartCurrentChunk, 300);
+  }
+}
+function followReading(){
+  // El reproductor ya NO te regresa solo. Solo salta cuando tú lo pides.
+  if(!queue.length || currentIndex>=queue.length) return;
+  var item = queue[currentIndex];
+  if(item && item.para) item.para.scrollIntoView({behavior:'smooth', block:'center'});
 }
 
 function clearHighlight(){
@@ -333,8 +362,9 @@ function highlightCurrent(){
       sec.classList.add('playing');
       var btn = sec.querySelector('.btn-read-section'); if(btn) btn.classList.add('active');
     }
-    // Scroll solo cuando cambia el párrafo, no en cada palabra.
-    item.para.scrollIntoView({behavior:'smooth', block:'center'});
+    // Sin scroll automático: si no, cada vez que cambia de párrafo te
+    // regresa a donde va leyendo y no te deja subir a mover la velocidad.
+    // Para volver a donde va, usa el botón "📍 Seguir lectura".
   }
   sectionText.textContent = item.sectionTitle || '—';
 }
@@ -357,7 +387,7 @@ function speakCurrent(){
   highlightCurrent(); updateProgress();
   setStatus('Reproduciendo… ' + (item.sectionTitle||''));
   var u = new SpeechSynthesisUtterance(item.text);
-  u.lang = 'es-MX'; u.rate = currentRate; u.volume = currentVolume; u.pitch = 1;
+  u.lang = currentLang; u.rate = currentRate; u.volume = currentVolume; u.pitch = 1;
   var voices = synth.getVoices();
   var v = voices.find(function(x){ return x.voiceURI===selectedVoiceURI; }) || pickVoice(voices);
   if(v) u.voice = v;
@@ -418,7 +448,7 @@ function readSection(sectionId){
   buildQueue(sectionId);
   if(!queue.length) return;
   state='playing'; setPlayIcon(); startWatchdog(); speakCurrent();
-  document.getElementById('player').scrollIntoView({behavior:'smooth', block:'start'});
+  // Sin scroll al reproductor: te quedas en la sección que elegiste.
 }
 // Si el usuario cambia de app/pestaña, pausar para no perder el lugar.
 document.addEventListener('visibilitychange', function(){
