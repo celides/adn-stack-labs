@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ADN Stack Labs — Juan Carlos Pérez Martínez, MetaStack Engineer</title>
-<meta name="description" content="La historia de Juan Carlos Pérez Martínez, fundador de Stack Labs. Software que resuelve. Ingeniería que trasciende.">
+<title>ADN MetaStack Labs — Juan Carlos Pérez Martínez, MetaStack Engineer</title>
+<meta name="description" content="La historia de Juan Carlos Pérez Martínez, fundador de MetaStack Labs. Software que resuelve. Ingeniería que trasciende.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* ===== 3 MODOS: oscuro / branding Stack Labs / Apple ===== */
+  /* ===== 3 MODOS: oscuro / branding MetaStack Labs / Apple ===== */
   :root{
     --radius:14px; --radius-pill:30px;
     --font-head:'Space Grotesk',system-ui,sans-serif;
@@ -87,6 +87,13 @@
   .speed-ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--text-muted);margin-top:2px}
   .speed-ticks b{color:var(--text);font-weight:600}
   .follow-btn{background:transparent;border:1px solid var(--border);color:var(--accent-2);padding:7px 12px;border-radius:20px;cursor:pointer;font-size:.82rem;font-weight:600}
+  /* Video de YouTube (Short vertical) */
+  .video-section{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;margin-bottom:34px;box-shadow:var(--shadow);text-align:center}
+  .video-section h2{font-size:1.35rem;margin-bottom:8px}
+  .video-section p{color:var(--text-muted);font-size:.98rem;margin-bottom:18px}
+  .video-wrap{position:relative;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);background:#000}
+  .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-caption{margin-top:16px!important;margin-bottom:0!important;font-size:.9rem}
   /* Secciones */
   .content-section{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px 35px;margin-bottom:28px;box-shadow:var(--shadow);position:relative;transition:border-color .3s}
   .content-section::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--grad);border-radius:12px 0 0 12px}
@@ -118,21 +125,31 @@
 <div class="top-nav" role="group" aria-label="Modo de color">
   <div class="theme-switch">
     <button type="button" data-theme-btn="dark" onclick="setTheme('dark')">🌙 Oscuro</button>
-    <button type="button" data-theme-btn="brand" class="active" onclick="setTheme('brand')">⚡ Stack Labs</button>
+    <button type="button" data-theme-btn="brand" class="active" onclick="setTheme('brand')">⚡ MetaStack Labs</button>
     <button type="button" data-theme-btn="apple" onclick="setTheme('apple')">🍎 Apple</button>
   </div>
 </div>
 
 <header>
-  <div class="brand-badge"><i></i> Stack Labs · ADN</div>
+  <div class="brand-badge"><i></i> MetaStack Labs · ADN</div>
   <img class="profile-photo" src="https://raw.githubusercontent.com/celides/stack_labs-/main/ingjuanstacklabs.jpg" alt="Juan Carlos Pérez Martínez" onerror="this.src='https://ui-avatars.com/api/?name=JC+Perez&background=061127&color=00ff41&size=170'">
   <div class="slogan">Software que resuelve.<br><span>Ingeniería que trasciende.</span></div>
   <div class="author-line">Juan Carlos Pérez Martínez</div>
-  <div class="author-title">MetaStack Engineer, Fundador de Stack Labs</div>
-  <p class="hero-sub">La historia detrás de Stack Labs: del call center de una aerolínea a construir software a medida para abogados, contadores e industrias.</p>
+  <div class="author-title">MetaStack Engineer, Fundador de MetaStack Labs</div>
+  <p class="hero-sub">La historia detrás de MetaStack Labs: del call center de una aerolínea a construir software a medida para abogados, contadores e industrias.</p>
 </header>
 
 <div class="container">
+
+  <!-- VIDEO: CÓMO NACE METASTACK LABS · PARTE 1 -->
+  <section class="video-section">
+    <h2>🎬 La historia en video</h2>
+    <p>Parte 1: del call center de una aerolínea a construir software que devuelve el tiempo. La historia completa está abajo, para leer o escuchar.</p>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/tP5zWpVRoEI" title="Cómo nace MetaStack Labs — Parte 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <p class="video-caption">Canal MetaStack Labs en YouTube — <a href="https://www.youtube.com/@MetaStackLabs" target="_blank" rel="noopener">@MetaStackLabs</a> · <a href="https://www.youtube.com/shorts/tP5zWpVRoEI" target="_blank" rel="noopener">Ver en YouTube</a></p>
+  </section>
 
   <!-- REPRODUCTOR CORREGIDO -->
   <div class="player" id="player">
@@ -175,7 +192,7 @@
     <section class="content-section" id="section-1">
       <h2><span>01.</span> El Primer Creyente (El Abogado)</h2>
       <p>Todo comenzó en las trincheras de un call center de una aerolínea nacional. Mi día a día era una espiral de tareas repetitivas: recolectar datos, hacer cálculos, redactar los mismos comentarios. En lugar de quejarme, me pregunté: <em>"¿Cómo puedo automatizar esto?"</em>.</p>
-      <p>Desarrollé mi primera herramienta y el impacto fue inmediato. Pero el momento que lo cambió todo fue cuando un compañero mío, que era abogado a medio tiempo, lo vio en acción. Quedó tan fascinado que me dijo: <strong>"Necesito esto para mi despacho"</strong>. Le dije que sí, y así nació el primer software de Stack Labs enfocado en el sector legal.</p>
+      <p>Desarrollé mi primera herramienta y el impacto fue inmediato. Pero el momento que lo cambió todo fue cuando un compañero mío, que era abogado a medio tiempo, lo vio en acción. Quedó tan fascinado que me dijo: <strong>"Necesito esto para mi despacho"</strong>. Le dije que sí, y así nació el primer software de MetaStack Labs enfocado en el sector legal.</p>
       <button class="btn-read-section" data-section="section-1" onclick="readSection('section-1')">🔊 Leer esta sección</button>
     </section>
 
@@ -194,9 +211,9 @@
     </section>
 
     <section class="content-section" id="section-4">
-      <h2><span>04.</span> El Nacimiento de Stack Labs</h2>
+      <h2><span>04.</span> El Nacimiento de MetaStack Labs</h2>
       <p>Esa experiencia me marcó para siempre. Aprendí que la tecnología no tiene que ser gris, aburrida ni dar miedo. Tiene que ser rápida, precisa y, sobre todo, <strong>tiene que dar gusto usarla</strong>.</p>
-      <p>Hoy, como Fundador y MetaStack Engineer de Stack Labs, lidero una red de más de 150 ingenieros (formados en programas como Funval). Construimos software para abogados, contadores e industrias: desde Cronos y Bunker Legal, hasta DCC Toolbox. No hacemos software corporativo tradicional; construimos herramientas que resuelven dolores reales y que te devuelven el tiempo.</p>
+      <p>Hoy, como Fundador y MetaStack Engineer de MetaStack Labs, lidero una red de más de 150 ingenieros (formados en programas como Funval). Construimos software para abogados, contadores e industrias: desde Cronos y Bunker Legal, hasta DCC Toolbox. No hacemos software corporativo tradicional; construimos herramientas que resuelven dolores reales y que te devuelven el tiempo.</p>
       <button class="btn-read-section" data-section="section-4" onclick="readSection('section-4')">🔊 Leer esta sección</button>
     </section>
   </div>
@@ -207,7 +224,7 @@
   </div>
 </div>
 
-<footer>Stack Labs · Juan Carlos Pérez Martínez — MetaStack Engineer · celides10@gmail.com</footer>
+<footer>MetaStack Labs · Juan Carlos Pérez Martínez — MetaStack Engineer · celides10@gmail.com</footer>
 
 <script>
 /* ===== 1. TRES MODOS, CON MEMORIA ===== */
